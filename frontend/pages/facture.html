@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Détails de facture | FactuScan</title>
+    <link rel="stylesheet" href="/static/factuscan.css">
+    <script src="/js/facture.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span aria-hidden="true">▤</span> FactuScan</div>
+        <nav aria-label="Navigation">
+            <ul class="menu">
+                <li><a href="/">Tableau de bord</a></li>
+                <li><a href="/#mes-factures">Mes factures</a></li>
+                <li><a href="/#verification">Vérification</a></li>
+                <li><a href="/#export">Export</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main>
+        <header>
+            <div><h1>Détails de la facture</h1><p id="nom-fichier"></p></div>
+            <span id="statut-facture" class="badge total" hidden></span>
+        </header>
+        <p id="etat-facture" role="status">Chargement de la facture…</p>
+        <section class="card panel" id="details-facture" hidden>
+            <h2>Informations de la facture</h2>
+            <p id="champs-manquants"></p>
+            <p id="message-extraction" role="status" hidden></p>
+            <p id="confiance-ocr" hidden></p>
+            <ul id="anomalies" aria-label="Anomalies détectées" hidden></ul>
+            <p><a id="fichier-original" hidden>Télécharger le fichier original</a></p>
+            <form id="formulaire-facture" class="facture-form">
+                <label>Numéro de facture <input name="numero" maxlength="100"></label>
+                <label>Fournisseur <input name="fournisseur" maxlength="255"></label>
+                <label>Date de la facture <input name="date" type="date"></label>
+                <label>Montant TTC <input name="montant" inputmode="decimal" placeholder="0,00"></label>
+                <label>ICE <input name="ice" inputmode="numeric" maxlength="32"></label>
+                <label>Montant HT <input name="montant_ht" inputmode="decimal" placeholder="0,00"></label>
+                <label>Montant TVA <input name="montant_tva" inputmode="decimal" placeholder="0,00"></label>
+                <div class="facture-actions">
+                    <button type="submit" value="validation">Valider la facture</button>
+                    <button type="submit" value="informations" class="secondary">Enregistrer sans valider</button>
+                    <button type="button" id="relancer-extraction" class="secondary" hidden>Relancer l’extraction</button>
+                    <button type="button" id="supprimer-facture" class="danger">Supprimer la facture</button>
+                </div>
+            </form>
+        </section>
+        <section class="card panel" id="historique-facture" hidden>
+            <h2>Historique des corrections</h2>
+            <ul id="corrections"></ul>
+        </section>
+    </main>
+</body>
+</html>

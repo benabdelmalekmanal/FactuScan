@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord | FactuScan</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/factuscan.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <aside class="sidebar">
+        <div class="brand"><span aria-hidden="true">▤</span> FactuScan</div>
+        <nav aria-label="Menu principal">
+            <ul class="menu">
+                <li><a href="/" aria-current="page"><b aria-hidden="true">▦</b>Tableau de bord</a></li>
+                <li><a href="#importer"><b aria-hidden="true">⇧</b>Importer une facture</a></li>
+                <li><a href="#factures"><b aria-hidden="true">▤</b>Mes factures</a></li>
+                {% for label, icon in [('Vérification', '✓'), ('Export', '↓'), ('Paramètres', '⚙')] %}
+                <li><span class="unavailable"><b aria-hidden="true">{{ icon }}</b><span>{{ label }}<small>Indisponible</small></span></span></li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </aside>
+    <main id="contenu">
+        <header>
+            <div><h1>Tableau de bord</h1><p>Bienvenue sur FactuScan !</p></div>
+            <span class="badge total">Données de démonstration</span>
+        </header>
+        <section class="stats" aria-label="Statistiques de démonstration">
+            {% for label, value, icon, style in statistiques %}
+            <article class="card stat">
+                <span class="icon {{ style }}" aria-hidden="true">{{ icon }}</span>
+                <h2>{{ label }}</h2>
+                <strong>{{ value }}</strong>
+            </article>
+            {% endfor %}
+        </section>
+        <section id="importer" class="card panel" aria-labelledby="titre-import">
+            <h2 id="titre-import">Importer une facture</h2>
+            <div class="upload">
+                <span class="icon total" aria-hidden="true">⇧</span>
+                <strong>Facture PDF ou image</strong>
+                <p>L’import de fichiers est indisponible pour le moment.</p>
+                <button type="button" disabled>Choisir un fichier</button>
+            </div>
+        </section>
+        <section id="factures" class="card panel" aria-labelledby="titre-factures">
+            <h2 id="titre-factures">Factures récentes</h2>
+            <p>Exemples fictifs pour illustrer le tableau.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="titre-factures">
+                <table aria-labelledby="titre-factures">
+                    <thead>
+                        <tr>
+                            <th scope="col">Référence</th>
+                            <th scope="col">Fournisseur</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Montant</th>
+                            <th scope="col">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reference, fournisseur, date, montant, statut, style in factures %}
+                        <tr>
+                            <th scope="row">{{ reference }}</th>
+                            <td>{{ fournisseur }}</td>
+                            <td>{{ date }}</td>
+                            <td>{{ montant }}</td>
+                            <td><span class="badge {{ style }}">{{ statut }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord | FactuScan</title>
+    <link rel="stylesheet" href="/static/factuscan.css">
+    <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <aside class="sidebar">
+        <div class="brand"><span aria-hidden="true">▤</span> FactuScan</div>
+        <nav aria-label="Menu principal">
+            <ul class="menu">
+                <li><a href="/" aria-current="page"><b aria-hidden="true">▦</b>Tableau de bord</a></li>
+                <li><a href="#impor
+                ter"><b aria-hidden="true">⇧</b>Importer une facture</a></li>
+                <li><a href="#mes-factures"><b aria-hidden="true">▤</b>Mes factures</a></li>
+                <li><a href="#verification"><b aria-hidden="true">✓</b>Vérification</a></li>
+                <li><a href="#export"><b aria-hidden="true">↓</b>Export</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main id="contenu">
+        <header>
+            <div><h1>Tableau de bord</h1><p>Bienvenue sur FactuScan !</p></div>
+        </header>
+        <p id="etat-dashboard" role="status">Chargement du tableau de bord…</p>
+        <section class="stats" aria-label="Statistiques des factures">
+            <article class="card stat">
+                <span class="icon total" aria-hidden="true">▤</span>
+                <h2>Total factures</h2>
+                <strong data-compteur="total">–</strong>
+            </article>
+            <article class="card stat">
+                <span class="icon success" aria-hidden="true">✓</span>
+                <h2>Factures traitées</h2>
+                <strong data-compteur="traitee">–</strong>
+            </article>
+            <article class="card stat">
+                <span class="icon pending" aria-hidden="true">◷</span>
+                <h2>En attente</h2>
+                <strong data-compteur="en_attente">–</strong>
+            </article>
+            <article class="card stat">
+                <span class="icon error" aria-hidden="true">!</span>
+                <h2>Erreurs détectées</h2>
+                <strong data-compteur="erreur">–</strong>
+            </article>
+        </section>
+        <section id="importer" class="card panel" aria-labelledby="titre-import">
+            <h2 id="titre-import">Importer une facture</h2>
+            <form id="formulaire-import" class="upload" method="post"
+                  action="/api/factures/importer" enctype="multipart/form-data">
+                <span class="icon total" aria-hidden="true">⇧</span>
+                <strong>Facture PDF ou image</strong>
+                <p id="formats-import">PDF, JPG ou PNG, jusqu’à 10 Mio.</p>
+                <label for="fichier-facture">Choisir un fichier</label>
+                <input id="fichier-facture" name="fichier" type="file" required
+                       accept=".pdf,.jpg,.jpeg,.png" aria-describedby="formats-import">
+                <button type="submit">Importer</button>
+                <p id="etat-import" role="status"></p>
+            </form>
+        </section>
+        <section id="verification" class="card panel" aria-labelledby="titre-verification">
+            <h2 id="titre-verification">Vérification</h2>
+            <p id="etat-verification" role="status">Chargement des factures à vérifier…</p>
+            <ul id="liste-verification" class="verification-list"></ul>
+        </section>
+        <section id="mes-factures" class="card panel" aria-labelledby="titre-mes-factures">
+            <h2 id="titre-mes-factures">Mes factures</h2>
+            <form id="filtres-factures" class="facture-form">
+                <label>Recherche <input name="recherche" type="search" placeholder="Numéro, fournisseur ou fichier"></label>
+                <label>Statut
+                    <select name="statut">
+                        <option value="">Tous les statuts</option>
+                        <option value="en_attente">En attente</option>
+                        <option value="traitee">Traitée</option>
+                        <option value="erreur">Erreur</option>
+                    </select>
+                </label>
+                <label>Du <input name="debut" type="date"></label>
+                <label>Au <input name="fin" type="date"></label>
+                <div class="facture-actions"><button type="reset" class="secondary">Réinitialiser les filtres</button></div>
+            </form>
+            <p id="confirmation-dashboard" role="status"></p>
+            <p id="etat-mes-factures" role="status">Chargement des factures…</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="titre-mes-factures">
+                <table aria-labelledby="titre-mes-factures">
+                    <thead>
+                        <tr>
+                            <th scope="col">Référence</th>
+                            <th scope="col">Fournisseur</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Montant</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Fichier</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste-factures"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="export" class="card panel" aria-labelledby="titre-export">
+            <h2 id="titre-export">Export</h2>
+            <label><input id="export-validees" type="checkbox"> Uniquement les factures validées</label>
+            <div class="facture-actions download-actions">
+                <button type="button" data-export="csv">Exporter en CSV</button>
+                <button type="button" data-export="xlsx">Exporter en Excel (.xlsx)</button>
+            </div>
+            <p id="etat-export" role="status"></p>
+        </section>
+        <section id="factures" class="card panel" aria-labelledby="titre-factures">
+            <h2 id="titre-factures">Factures récentes</h2>
+            <p id="factures-vides" hidden>Aucune facture enregistrée.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="titre-factures">
+                <table aria-labelledby="titre-factures">
+                    <thead>
+                        <tr>
+                            <th scope="col">Référence</th>
+                            <th scope="col">Fournisseur</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Montant</th>
+                            <th scope="col">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="factures-recentes"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
